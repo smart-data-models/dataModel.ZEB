@@ -9,7 +9,7 @@ Information on Air conditioner terminal (maker, model, serial number, etc.).
 notes appearing in the beginning of the README.md at the root of the data model directory
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.ZEB/AirConditionerTerminal/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.ZEB/AirConditionerTerminal/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.ZEB/blob/master/AirConditionerTerminal/doc/spec.md)
 
