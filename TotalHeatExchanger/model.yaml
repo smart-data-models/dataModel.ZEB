@@ -759,7 +759,7 @@ TotalHeatExchanger:
         description: Reference to the air conditioner terminal containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -771,7 +771,7 @@ TotalHeatExchanger:
         description: Reference to the electric power equipment containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -783,7 +783,7 @@ TotalHeatExchanger:
         description: Reference to the gateway controller containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -795,7 +795,7 @@ TotalHeatExchanger:
         description: Reference to the sensor containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -807,7 +807,7 @@ TotalHeatExchanger:
         description: Reference to the space containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -819,7 +819,7 @@ TotalHeatExchanger:
         description: Reference to the total heat exchanger mentenance measurement containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -866,7 +866,7 @@ TotalHeatExchanger:
     - type
   type: object
   x-derived-from: ''
-  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2025 Contributors to Smart Data Models Program
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.ZEB/blob/master/TotalHeatExchanger/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/schema.json
   x-model-tags: Smart Building

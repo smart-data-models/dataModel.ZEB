@@ -1,52 +1,100 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DeviceForecast: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/DeviceForecast/model.yaml#/DeviceForecast"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/DeviceForecast/swagger.yaml
 info:
-  description:  |
-    Information on DeviceForecast (Accuracy, controlled property, forecast value, etc.).
   title: DeviceForecast
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - DeviceForecast
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/DeviceForecast/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/DeviceForecast/examples/example-normalized.jsonld"
+  description: Information on DeviceForecast (Accuracy, controlled property, forecast value, etc.).
+  version: 0.0.1
+externalDocs:
+  description: DeviceForecast data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/DeviceForecast
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDeviceForecastEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DeviceForecast
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DeviceForecast'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/DeviceForecast/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:DeviceForecast:FSA0000000001
+                    type: DeviceForecast
+                    controlledProperty: temp
+                    dateIssued: '2020-07-20T17:17:00.621Z'
+                    dateRetrieved: '2020-07-20T17:18:00.621Z'
+                    forecastValue: 21.96636298861935
+                    outliter: 'true'
+                    refDevice:
+                    - urn:ngsi-ld:Device:FSA0000000001
+                    valueType: normal
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/DeviceForecast/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DeviceForecast:FSA0000000001
+                    type: DeviceForecast
+                    controlledProperty:
+                      type: Property
+                      value: temp
+                    dateIssued:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateRetrieved:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:18:00.621Z'
+                    forecastValue:
+                      type: Property
+                      value: 21.96636298861935
+                    outliter:
+                      type: Property
+                      value: 'true'
+                    refDevice:
+                      type: Relationship
+                      object: urn:ngsi-ld:Device:FSA0000000001
+                    valueType:
+                      type: Property
+                      value: normal
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    DeviceForecast:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/DeviceForecast/model.yaml#/DeviceForecast

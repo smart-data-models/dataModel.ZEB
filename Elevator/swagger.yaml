@@ -1,52 +1,118 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Elevator: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Elevator/model.yaml#/Elevator"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/Elevator/swagger.yaml
 info:
-  description:  |
-    Information on Elevator (maker, model, specification, etc.).
   title: Elevator
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Elevator
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Elevator/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Elevator/examples/example-normalized.jsonld"
+  description: Information on Elevator (maker, model, specification, etc.).
+  version: 0.0.1
+externalDocs:
+  description: Elevator data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/Elevator
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getElevatorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Elevator
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Elevator'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Elevator/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:Elevator:FVV0000000001
+                    type: Elevator
+                    carNumber: 1
+                    cwRate: 0.45
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    idMaker: '108420'
+                    idModel: TOKUCHU1
+                    objectName: ELV No.1
+                    refGatewayController:
+                    - urn:ngsi-ld:GatewayController:FGV0000000001
+                    refSensor:
+                    - urn:ngsi-ld:Sensor:FSI0000000001
+                    refSpace:
+                    - urn:ngsi-ld:Space:SAZO0000000001
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Elevator/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Elevator:FVV0000000001
+                    type: Elevator
+                    carNumber:
+                      type: Property
+                      value: '1'
+                    cwRate:
+                      type: Property
+                      value: '0.45'
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    idMaker:
+                      type: Property
+                      value: '108420'
+                    idModel:
+                      type: Property
+                      value: TOKUCHU1
+                    objectName:
+                      type: Property
+                      value: ELV No.1
+                    refGatewayController:
+                      type: Relationship
+                      object: urn:ngsi-ld:GatewayController:FGV0000000001
+                    refSensor:
+                      type: Relationship
+                      object: urn:ngsi-ld:Sensor:FSI0000000001
+                    refSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:Space:SAZO0000000001
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    Elevator:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/Elevator/model.yaml#/Elevator

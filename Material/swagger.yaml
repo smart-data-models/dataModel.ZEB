@@ -1,52 +1,113 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Material: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Material/model.yaml#/Material"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/Material/swagger.yaml
 info:
-  description:  |
-    Information on a given Material of Building (Material name, color, thermal conductivity, etc.)
   title: Material
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Material
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Material/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Material/examples/example-normalized.jsonld"
+  description: Information on a given Material of Building (Material name, color, thermal conductivity, etc.)
+  version: 0.0.1
+externalDocs:
+  description: Material data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/Material
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMaterialEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Material
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Material'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Material/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    id: urn:ngsi-ld:Material:BOZ0000000001
+                    type: Material
+                    materialColor: '#f5f5f5'
+                    materialName: MJS_LGS
+                    materialThermalConductivity: 0.0963
+                    materialVolumetricSpecificHeat: 6600
+                    refColumn:
+                    - urn:ngsi-ld:Column:BCZ0000000001
+                    refDoor:
+                    - urn:ngsi-ld:Door:BOD0000000001
+                    refMaterialLayer:
+                    - urn:ngsi-ld:MaterialLayer:1
+                    refStair:
+                    - urn:ngsi-ld:Stair:BTZ0000000001
+                    refWindow:
+                    - urn:ngsi-ld:Window:BOW0000000001
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Material/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Material:BOZ0000000001
+                    type: Material
+                    materialColor:
+                      type: Property
+                      value: '#f5f5f5'
+                    materialName:
+                      type: Property
+                      value: MJS_LGS
+                    materialThermalConductivity:
+                      type: Property
+                      value: 0.0963
+                    materialVolumetricSpecificHeat:
+                      type: Property
+                      value: 6600
+                    refColumn:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Column:BCZ0000000001
+                    refDoor:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Door:BOD0000000001
+                    refMaterialLayer:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:MaterialLayer:1
+                    refStair:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Stair:BTZ0000000001
+                    refWindow:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Window:BOW0000000001
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Material:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/Material/model.yaml#/Material

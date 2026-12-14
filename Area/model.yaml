@@ -983,7 +983,7 @@ Area:
         description: Reference to the air conditioner terminal containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -995,7 +995,7 @@ Area:
         description: Reference to the area environment measurement containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1007,7 +1007,7 @@ Area:
         description: Reference to the area people forecast containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1019,7 +1019,7 @@ Area:
         description: Reference to the area people measurement containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1031,7 +1031,7 @@ Area:
         description: Reference to the column containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1043,7 +1043,7 @@ Area:
         description: Reference to the device containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1055,7 +1055,7 @@ Area:
         description: Reference to the door containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1067,7 +1067,7 @@ Area:
         description: Reference to the elevator containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1079,7 +1079,7 @@ Area:
         description: Reference to the equipment containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1091,7 +1091,7 @@ Area:
         description: Reference to the fan containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1103,7 +1103,7 @@ Area:
         description: Reference to the indoor air conditioner containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1115,7 +1115,7 @@ Area:
         description: Reference to the lighting containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1127,7 +1127,7 @@ Area:
         description: Reference to the opening containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1139,7 +1139,7 @@ Area:
         description: Reference to the outdoor air conditioner containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1151,7 +1151,7 @@ Area:
         description: Reference to the outdoor air treating unit containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1163,7 +1163,7 @@ Area:
         description: Reference to the room containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1175,7 +1175,7 @@ Area:
         description: Reference to the slab containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1187,7 +1187,7 @@ Area:
         description: Reference to the stair containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1199,7 +1199,7 @@ Area:
         description: Reference to the total heat exchanger containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1211,7 +1211,7 @@ Area:
         description: Reference to the wall containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1223,7 +1223,7 @@ Area:
         description: Reference to the water heater containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1235,7 +1235,7 @@ Area:
         description: Reference to the window containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -1485,7 +1485,7 @@ Area:
     - type
   type: object
   x-derived-from: ''
-  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2025 Contributors to Smart Data Models Program
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.ZEB/blob/master/Area/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.ZEB/Area/schema.json
   x-model-tags: Smart Building

@@ -1,52 +1,607 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Opening: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Opening/model.yaml#/Opening"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/Opening/swagger.yaml
 info:
-  description:  |
-    Information on a given Opening of Building (Shape, surface, thickness, etc.)
   title: Opening
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Opening
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Opening/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Opening/examples/example-normalized.jsonld"
+  description: Information on a given Opening of Building (Shape, surface, thickness, etc.)
+  version: 0.0.1
+externalDocs:
+  description: Opening data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/Opening
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOpeningEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Opening
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Opening'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Opening/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    id: urn:ngsi-ld:Opening:BOZ0000000001
+                    type: Opening
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    jointDirection:
+                      type: Point
+                      coordinates:
+                      - 0
+                      - 0
+                      - 90
+                    jointSurface:
+                      type: MultiPoint
+                      coordinates:
+                      - - 0
+                        - 0
+                        - 0
+                      - - 100
+                        - 0
+                        - 0
+                      - - 100
+                        - 100
+                        - 0
+                      - - 0
+                        - 100
+                        - 0
+                    jointArea: 0.368
+                    objectName: opening_1
+                    refArea:
+                    - urn:ngsi-ld:Area:SAZ0000000001
+                    refBuilding:
+                    - urn:ngsi-ld:Building:ZZZ0000000001
+                    refWall:
+                    - urn:ngsi-ld:Wall:BWZ0000000001
+                    refRoom:
+                    - urn:ngsi-ld:Room:SRZ0000000001
+                    refStair:
+                    - urn:ngsi-ld:Stair:BTZ0000000001
+                    shape:
+                      type: MultiPoint
+                      coordinates:
+                      - - 0
+                        - 0
+                        - 0
+                      - - 100
+                        - 0
+                        - 0
+                      - - 0
+                        - 100
+                        - 0
+                      - - 100
+                        - 100
+                        - 0
+                      - - 0
+                        - 0
+                        - 100
+                      - - 100
+                        - 0
+                        - 100
+                      - - 0
+                        - 100
+                        - 100
+                      - - 100
+                        - 100
+                        - 100
+                    surfaceInner:
+                      type: Polygon
+                      coordinates:
+                      - - - 25
+                          - 25
+                          - 25
+                        - - 25
+                          - 75
+                          - 25
+                        - - 75
+                          - 25
+                          - 75
+                        - - 75
+                          - 25
+                          - 25
+                        - - 25
+                          - 25
+                          - 25
+                      - - - 75
+                          - 25
+                          - 75
+                        - - 75
+                          - 75
+                          - 75
+                        - - 75
+                          - 25
+                          - 75
+                        - - 75
+                          - 25
+                          - 25
+                        - - 75
+                          - 25
+                          - 75
+                      - - - 25
+                          - 75
+                          - 25
+                        - - 25
+                          - 75
+                          - 75
+                        - - 75
+                          - 75
+                          - 75
+                        - - 75
+                          - 25
+                          - 75
+                        - - 25
+                          - 75
+                          - 25
+                      - - - 25
+                          - 25
+                          - 25
+                        - - 25
+                          - 75
+                          - 25
+                        - - 75
+                          - 25
+                          - 75
+                        - - 75
+                          - 25
+                          - 25
+                        - - 25
+                          - 25
+                          - 25
+                      - - - 25
+                          - 75
+                          - 25
+                        - - 75
+                          - 25
+                          - 75
+                        - - 75
+                          - 75
+                          - 75
+                        - - 25
+                          - 75
+                          - 75
+                        - - 25
+                          - 75
+                          - 25
+                      - - - 25
+                          - 25
+                          - 25
+                        - - 75
+                          - 25
+                          - 25
+                        - - 75
+                          - 25
+                          - 75
+                        - - 25
+                          - 25
+                          - 75
+                        - - 25
+                          - 25
+                          - 25
+                    surfaceOuter:
+                      type: Polygon
+                      coordinates:
+                      - - - 0
+                          - 0
+                          - 0
+                        - - 100
+                          - 0
+                          - 0
+                        - - 100
+                          - 100
+                          - 0
+                        - - 0
+                          - 100
+                          - 0
+                        - - 0
+                          - 0
+                          - 0
+                      - - - 100
+                          - 100
+                          - 0
+                        - - 100
+                          - 100
+                          - 100
+                        - - 100
+                          - 0
+                          - 100
+                        - - 100
+                          - 0
+                          - 0
+                        - - 100
+                          - 100
+                          - 0
+                      - - - 0
+                          - 0
+                          - 100
+                        - - 100
+                          - 0
+                          - 100
+                        - - 100
+                          - 100
+                          - 100
+                        - - 0
+                          - 100
+                          - 100
+                        - - 0
+                          - 0
+                          - 100
+                      - - - 0
+                          - 0
+                          - 0
+                        - - 0
+                          - 100
+                          - 0
+                        - - 0
+                          - 100
+                          - 100
+                        - - 0
+                          - 0
+                          - 100
+                        - - 0
+                          - 0
+                          - 0
+                      - - - 0
+                          - 100
+                          - 0
+                        - - 100
+                          - 100
+                          - 0
+                        - - 100
+                          - 100
+                          - 100
+                        - - 0
+                          - 100
+                          - 100
+                        - - 0
+                          - 100
+                          - 0
+                      - - - 0
+                          - 0
+                          - 0
+                        - - 100
+                          - 0
+                          - 0
+                        - - 100
+                          - 0
+                          - 100
+                        - - 0
+                          - 0
+                          - 100
+                        - - 0
+                          - 0
+                          - 0
+                    thermalTransmission: 0.834
+                    thickness: 115
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Opening/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Opening:BOZ0000000001
+                    type: Opening
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    jointDirection:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 0
+                        - 0
+                        - 90
+                    jointSurface:
+                      type: GeoProperty
+                      value:
+                        type: MultiPoint
+                        coordinates:
+                        - - 0
+                          - 0
+                          - 0
+                        - - 100
+                          - 0
+                          - 0
+                        - - 100
+                          - 100
+                          - 0
+                        - - 0
+                          - 100
+                          - 0
+                    jointArea:
+                      type: Property
+                      value: 0.368
+                    objectName:
+                      type: Property
+                      value: opening_1
+                    refArea:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Area:SAZ0000000001
+                    refBuilding:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Building:ZZZ0000000001
+                    refWall:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Wall:BWZ0000000001
+                    refRoom:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Room:SRZ0000000001
+                    refStair:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Stair:BTZ0000000001
+                    shape:
+                      type: GeoProperty
+                      value:
+                        type: MultiPoint
+                        coordinates:
+                        - - 0
+                          - 0
+                          - 0
+                        - - 100
+                          - 0
+                          - 0
+                        - - 0
+                          - 100
+                          - 0
+                        - - 100
+                          - 100
+                          - 0
+                        - - 0
+                          - 0
+                          - 100
+                        - - 100
+                          - 0
+                          - 100
+                        - - 0
+                          - 100
+                          - 100
+                        - - 100
+                          - 100
+                          - 100
+                    surfaceInner:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 25
+                            - 25
+                            - 25
+                          - - 25
+                            - 75
+                            - 25
+                          - - 75
+                            - 25
+                            - 75
+                          - - 75
+                            - 25
+                            - 25
+                          - - 25
+                            - 25
+                            - 25
+                        - - - 75
+                            - 25
+                            - 75
+                          - - 75
+                            - 75
+                            - 75
+                          - - 75
+                            - 25
+                            - 75
+                          - - 75
+                            - 25
+                            - 25
+                          - - 75
+                            - 25
+                            - 75
+                        - - - 25
+                            - 75
+                            - 25
+                          - - 25
+                            - 75
+                            - 75
+                          - - 75
+                            - 75
+                            - 75
+                          - - 75
+                            - 25
+                            - 75
+                          - - 25
+                            - 75
+                            - 25
+                        - - - 25
+                            - 25
+                            - 25
+                          - - 25
+                            - 75
+                            - 25
+                          - - 75
+                            - 25
+                            - 75
+                          - - 75
+                            - 25
+                            - 25
+                          - - 25
+                            - 25
+                            - 25
+                        - - - 25
+                            - 75
+                            - 25
+                          - - 75
+                            - 25
+                            - 75
+                          - - 75
+                            - 75
+                            - 75
+                          - - 25
+                            - 75
+                            - 75
+                          - - 25
+                            - 75
+                            - 25
+                        - - - 25
+                            - 25
+                            - 25
+                          - - 75
+                            - 25
+                            - 25
+                          - - 75
+                            - 25
+                            - 75
+                          - - 25
+                            - 25
+                            - 75
+                          - - 25
+                            - 25
+                            - 25
+                    surfaceOuter:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 0
+                            - 0
+                            - 0
+                          - - 100
+                            - 0
+                            - 0
+                          - - 100
+                            - 100
+                            - 0
+                          - - 0
+                            - 100
+                            - 0
+                          - - 0
+                            - 0
+                            - 0
+                        - - - 100
+                            - 100
+                            - 0
+                          - - 100
+                            - 100
+                            - 100
+                          - - 100
+                            - 0
+                            - 100
+                          - - 100
+                            - 0
+                            - 0
+                          - - 100
+                            - 100
+                            - 0
+                        - - - 0
+                            - 0
+                            - 100
+                          - - 100
+                            - 0
+                            - 100
+                          - - 100
+                            - 100
+                            - 100
+                          - - 0
+                            - 100
+                            - 100
+                          - - 0
+                            - 0
+                            - 100
+                        - - - 0
+                            - 0
+                            - 0
+                          - - 0
+                            - 100
+                            - 0
+                          - - 0
+                            - 100
+                            - 100
+                          - - 0
+                            - 0
+                            - 100
+                          - - 0
+                            - 0
+                            - 0
+                        - - - 0
+                            - 100
+                            - 0
+                          - - 100
+                            - 100
+                            - 0
+                          - - 100
+                            - 100
+                            - 100
+                          - - 0
+                            - 100
+                            - 100
+                          - - 0
+                            - 100
+                            - 0
+                        - - - 0
+                            - 0
+                            - 0
+                          - - 100
+                            - 0
+                            - 0
+                          - - 100
+                            - 0
+                            - 100
+                          - - 0
+                            - 0
+                            - 100
+                          - - 0
+                            - 0
+                            - 0
+                    thermalTransmission:
+                      type: Property
+                      value: 0.834
+                    thickness:
+                      type: Property
+                      value: 115
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Opening:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/Opening/model.yaml#/Opening
