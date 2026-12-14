@@ -1,52 +1,110 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Equipment: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Equipment/model.yaml#/Equipment"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/Equipment/swagger.yaml
 info:
-  description:  |
-    Information on Equipment (maker, model, serial number, etc.).
   title: Equipment
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Equipment
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Equipment/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Equipment/examples/example-normalized.jsonld"
+  description: Information on Equipment (maker, model, serial number, etc.).
+  version: 0.0.1
+externalDocs:
+  description: Equipment data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/Equipment
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEquipmentEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Equipment
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Equipment'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Equipment/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:Equipment:FNC0000000010
+                    type: Equipment
+                    category: elockauto
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    idMaker: '108420'
+                    objectName: SUSTIE_1F_entrance
+                    refGatewayController:
+                    - urn:ngsi-ld:GatewayController:FGN0000000001
+                    refSensor:
+                    - urn:ngsi-ld:Sensor:FSI0000000001
+                    refSpace:
+                    - urn:ngsi-ld:Space:SAZO0000000001
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Equipment/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Equipment:FNC0000000010
+                    type: Equipment
+                    category:
+                      type: Property
+                      value: elockauto
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    idMaker:
+                      type: Property
+                      value: '108420'
+                    objectName:
+                      type: Property
+                      value: SUSTIE_1F_entrance
+                    refGatewayController:
+                      type: Relationship
+                      object: urn:ngsi-ld:GatewayController:FGN0000000001
+                    refSensor:
+                      type: Relationship
+                      object: urn:ngsi-ld:Sensor:FSI0000000001
+                    refSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:Space:SAZO0000000001
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    Equipment:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/Equipment/model.yaml#/Equipment

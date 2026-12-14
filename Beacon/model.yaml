@@ -607,7 +607,7 @@ Beacon:
         description: Reference to the actor position measurement containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -619,7 +619,7 @@ Beacon:
         description: Reference to the air conditioner terminal containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -631,7 +631,7 @@ Beacon:
         description: Reference to the area containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -643,7 +643,7 @@ Beacon:
         description: Reference to the building containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -655,7 +655,7 @@ Beacon:
         description: Reference to the distribution point containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -667,7 +667,7 @@ Beacon:
         description: Reference to the elevator containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -679,7 +679,7 @@ Beacon:
         description: Reference to the equipment containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -691,7 +691,7 @@ Beacon:
         description: Reference to the fan containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -703,7 +703,7 @@ Beacon:
         description: Reference to the gateway controller containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -715,7 +715,7 @@ Beacon:
         description: Reference to the indoor air conditioner containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -727,7 +727,7 @@ Beacon:
         description: Reference to the lighting containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -739,7 +739,7 @@ Beacon:
         description: Reference to the outdoor air conditioner containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -751,7 +751,7 @@ Beacon:
         description: Reference to the outdoor air treating unit containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -763,7 +763,7 @@ Beacon:
         description: Reference to the photovoltaic panel containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -775,7 +775,7 @@ Beacon:
         description: Reference to the power conditioner subsystem containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -787,7 +787,7 @@ Beacon:
         description: Reference to the receiving point containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -799,7 +799,7 @@ Beacon:
         description: Reference to the room containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -811,7 +811,7 @@ Beacon:
         description: Reference to the storage battery containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -823,7 +823,7 @@ Beacon:
         description: Reference to the storey containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -835,7 +835,7 @@ Beacon:
         description: Reference to the total heat exchanger containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -847,7 +847,7 @@ Beacon:
         description: Reference to the water heater containing this item.
         minItems: 1
         type: string
-        uniqueItems: yes
+        uniqueItems: true
         x-ngsi:
           type: Relationship
       type: array
@@ -906,7 +906,7 @@ Beacon:
     - type
   type: object
   x-derived-from: ''
-  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2025 Contributors to Smart Data Models Program
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.ZEB/blob/master/Beacon/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.ZEB/Beacon/schema.json
   x-model-tags: Smart Building

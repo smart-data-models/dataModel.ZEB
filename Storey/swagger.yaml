@@ -1,52 +1,126 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Storey: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Storey/model.yaml#/Storey"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/Storey/swagger.yaml
 info:
-  description:  |
-    Information on Storey (Area, height, level, etc.).
   title: Storey
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Storey
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Storey/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Storey/examples/example-normalized.jsonld"
+  description: Information on Storey (Area, height, level, etc.).
+  version: 0.0.1
+externalDocs:
+  description: Storey data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/Storey
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStoreyEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Storey
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Storey'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Storey/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:Storey:SSZ0000000001
+                    type: Storey
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    height: 0
+                    numStoreyLevel: GL
+                    objectName: GL
+                    refBuilding:
+                    - urn:ngsi-ld:Buildingt:SBZ0000000001
+                    refIndoorAirConditioner:
+                    - urn:ngsi-ld:IndoorAirConditioner:FAI0000000001
+                    refOutdoorAirConditioner:
+                    - urn:ngsi-ld:OutdoorAirConditioner:FAO0000000001
+                    refRoom:
+                    - urn:ngsi-ld:Room:SRZ0000000001
+                    refStair:
+                    - urn:ngsi-ld:Stair:BTZ0000000001
+                    roomType: room
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Storey/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Storey:SSZ0000000001
+                    type: Storey
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    height:
+                      type: Property
+                      value: 0
+                    numStoreyLevel:
+                      type: Property
+                      value: GL
+                    objectName:
+                      type: Property
+                      value: GL
+                    refBuilding:
+                      type: Relationship
+                      object: urn:ngsi-ld:Building:SBZ0000000001
+                    refIndoorAirConditioner:
+                      type: Relationship
+                      object: urn:ngsi-ld:IndoorAirConditioner:FAI0000000001
+                    refOutdoorAirConditioner:
+                      type: Relationship
+                      object: urn:ngsi-ld:OutdoorAirConditioner:FAO0000000001
+                    refRoom:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Room:SRZ0000000001
+                    refStair:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Stair:BTZ0000000001
+                    roomType:
+                      type: Property
+                      value: room
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    Storey:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/Storey/model.yaml#/Storey

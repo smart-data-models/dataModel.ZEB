@@ -1,52 +1,100 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GatewayController: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/GatewayController/model.yaml#/GatewayController"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/GatewayController/swagger.yaml
 info:
-  description:  |
-    Information on Beacon (maker, model, serial number, etc.).
   title: GatewayController
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GatewayController
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/GatewayController/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/GatewayController/examples/example-normalized.jsonld"
+  description: Information on Beacon (maker, model, serial number, etc.).
+  version: 0.0.1
+externalDocs:
+  description: GatewayController data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/GatewayController
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGatewayControllerEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GatewayController
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GatewayController'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/GatewayController/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:GatewayController:FGA0000000001
+                    type: GatewayController
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    gatewayControllerType: ac
+                    objectName: AE50-J
+                    outsideAddress: 192.168.1.203
+                    refAirConditioner:
+                    - urn:ngsi-ld:AirConditioner:FAI0000000001
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/GatewayController/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GatewayController:FGA0000000001
+                    type: GatewayController
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    gatewayControllerType:
+                      type: Property
+                      value: ac
+                    objectName:
+                      type: Property
+                      value: AE50-J
+                    outsideAddress:
+                      type: Property
+                      value: 192.168.1.203
+                    refAirConditioner:
+                      type: Relationship
+                      object: urn:ngsi-ld:AirConditioner:FAI0000000001
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    GatewayController:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/GatewayController/model.yaml#/GatewayController

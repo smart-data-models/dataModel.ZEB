@@ -1,52 +1,120 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Beacon: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Beacon/model.yaml#/Beacon"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/Beacon/swagger.yaml
 info:
-  description:  |
-    Information on Beacon (maker, model, serial number, etc.).
   title: Beacon
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Beacon
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Beacon/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Beacon/examples/example-normalized.jsonld"
+  description: Information on Beacon (maker, model, serial number, etc.).
+  version: 0.0.1
+externalDocs:
+  description: Beacon data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/Beacon
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBeaconEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Beacon
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Beacon'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Beacon/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:Beacon:FSL0000000001
+                    type: Beacon
+                    controlledProperty: ble
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    idMaker: unknown
+                    objectName: beacon_1
+                    refArea:
+                    - urn:ngsi-ld:Area:SAZO0000000001
+                    refGatewayController:
+                    - urn:ngsi-ld:GatewayController:FGA0000000001
+                    refIndoorAirConditioner:
+                    - urn:ngsi-ld:IndoorAirConditioner:FAI0000000001
+                    refOutdoorAirConditioner:
+                    - urn:ngsi-ld:OutdoorAirConditioner:FAO0000000001
+                    refRoom:
+                    - urn:ngsi-ld:Room:SSZO0000000001
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Beacon/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Beacon:FSL0000000001
+                    type: Beacon
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    controlledProperty:
+                      type: Property
+                      value: ble
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    idMaker:
+                      type: Property
+                      value: unknown
+                    objectName:
+                      type: Property
+                      value: beacon_1
+                    refArea:
+                      type: Relationship
+                      object: urn:ngsi-ld:Area:SAZO0000000001
+                    refGatewayController:
+                      type: Relationship
+                      object: urn:ngsi-ld:GatewayController:SGA0000000001
+                    refIndoorAirConditioner:
+                      type: Relationship
+                      object: urn:ngsi-ld:IndoorAirConditioner:FAI0000000001
+                    refOutdoorAirConditioner:
+                      type: Relationship
+                      object: urn:ngsi-ld:OutdoorAirConditioner:FAO0000000001
+                    refRoom:
+                      type: Relationship
+                      object: urn:ngsi-ld:Room:SSZO0000000001
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    Beacon:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/Beacon/model.yaml#/Beacon

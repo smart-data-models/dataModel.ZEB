@@ -1,52 +1,121 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Sensor: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Sensor/model.yaml#/Sensor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/Sensor/swagger.yaml
 info:
-  description:  |
-    Information on Sensor (maker, model, serial number, etc.).
   title: Sensor
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Sensor
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Sensor/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/Sensor/examples/example-normalized.jsonld"
+  description: Information on Sensor (maker, model, serial number, etc.).
+  version: 0.0.1
+externalDocs:
+  description: Sensor data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/Sensor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSensorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Sensor
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Sensor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Sensor/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:Sensor:FSA0000000001
+                    type: Sensor
+                    controlledProperty: temp
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    ipAddress: 0040.AI.0001600
+                    objectName: 1F ENTRANCE temp_S1-5
+                    offset: 0
+                    refArea:
+                    - urn:ngsi-ld:Area:SAZO0000000001
+                    refDeviceMeasurement:
+                    - urn:ngsi-ld:DeviceMeasurement:FSA0000000001
+                    refGatewayController:
+                    - urn:ngsi-ld:GatewayController:FGB0000000001
+                    refRoom:
+                    - urn:ngsi-ld:Room:SSZO0000000001
+                    refSensorMeasurement:
+                    - urn:ngsi-ld:SensorMeasurement:FSA0000000001
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/Sensor/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Sensor:FSA0000000001
+                    type: Sensor
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    controlledProperty:
+                      type: Property
+                      value: temp
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    ipAddress:
+                      type: Property
+                      value: 0040.AI.0001600
+                    objectName:
+                      type: Property
+                      value: 1F ENTRANCE temp_S1-5
+                    refArea:
+                      type: Relationship
+                      object: urn:ngsi-ld:Area:SAZO0000000001
+                    refGatewayController:
+                      type: Relationship
+                      object: urn:ngsi-ld:GatewayController:FGB0000000001
+                    refDeviceMeasurement:
+                      type: Relationship
+                      object: urn:ngsi-ld:DeviceMeasurement:FSA0000000001
+                    refRoom:
+                      type: Relationship
+                      object: urn:ngsi-ld:Room:SSZO0000000001
+                    refSensorMeasurement:
+                      type: Relationship
+                      object: urn:ngsi-ld:SensorMeasurement:FSA0000000001
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    Sensor:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/Sensor/model.yaml#/Sensor

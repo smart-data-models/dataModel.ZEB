@@ -7,7 +7,7 @@ Version: 0.0.1
 Information on a given Column of Building (Shape, thermalTransmission, volumetricSpecificHeat, etc.).
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.ZEB/Column/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.ZEB/Column/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.ZEB/blob/master/Column/doc/spec.md)
 

@@ -1,52 +1,109 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TotalHeatExchanger: 
-      $ref: "https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/model.yaml#/TotalHeatExchanger"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/swagger.yaml
 info:
-  description:  |
-    Information on TotalHeatExchanger (maker, model, specification, etc.).
   title: TotalHeatExchanger
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TotalHeatExchanger
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/examples/example-normalized.jsonld"
+  description: Information on TotalHeatExchanger (maker, model, specification, etc.).
+  version: 0.0.1
+externalDocs:
+  description: TotalHeatExchanger data model
+  url: https://github.com/smart-data-models/dataModel.ZEB/tree/master/TotalHeatExchanger
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTotalHeatExchangerEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TotalHeatExchanger
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TotalHeatExchanger'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+                    id: urn:ngsi-ld:TotalHeatExchanger:FAL0000000001
+                    type: TotalHeatExchanger
+                    dateObjectCreated: '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated: '2020-07-20T17:17:00.621Z'
+                    flagDeleted: 'false'
+                    groupNumber: 31
+                    idMaker: '108420'
+                    idModel: LGH-N50RX3
+                    objectName: 09040_HEU:LGH-N50RX3:690757
+                    refGatewayController:
+                    - urn:ngsi-ld:GatewayController:FGA0000000001
+                    refSpace:
+                    - urn:ngsi-ld:Space:SAZ0000000001
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TotalHeatExchanger:FAL0000000001
+                    type: TotalHeatExchanger
+                    dateObjectCreated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    dateObjectUpdated:
+                      type: Property
+                      value:
+                        '@type': string
+                        '@value': '2020-07-20T17:17:00.621Z'
+                    flagDeleted:
+                      type: Property
+                      value: 'false'
+                    groupNumber:
+                      type: Property
+                      value: 31
+                    idMaker:
+                      type: Property
+                      value: '108420'
+                    idModel:
+                      type: Property
+                      value: LGH-N50RX3
+                    objectName:
+                      type: Property
+                      value: 09040_HEU:LGH-N50RX3:690757
+                    refGatewayController:
+                      type: Relationship
+                      object: urn:ngsi-ld:GatewayController:FGA0000000001
+                    refSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:Space:SAZ0000000001
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.ZEB/context.jsonld
+components:
+  schemas:
+    TotalHeatExchanger:
+      $ref: https://smart-data-models.github.io/dataModel.ZEB/TotalHeatExchanger/model.yaml#/TotalHeatExchanger
